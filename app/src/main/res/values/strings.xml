@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Orifbek AI Music</string>
+    <string name="generate_music">Muzika Yaratish</string>
+    <string name="my_library">Mening Musiqalarim</string>
+    <string name="settings">Sozlamalar</string>
+    <string name="prompt_hint">Musika tavsifini kiriting...</string>
+    <string name="generating">Muzika yaratilmoqda...</string>
+    <string name="error_empty_prompt">Iltimos, tavsif kiriting</string>
+    <string name="download">Yuklab Olish</string>
+    <string name="play">Eshitish</string>
+    <string name="genre_classic">Klassik</string>
+    <string name="genre_electronic">Electronic</string>
+    <string name="genre_ambient">Ambient</string>
+</resources>

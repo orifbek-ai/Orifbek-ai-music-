@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Muzika Yaratish"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginBottom="16dp" />
+
+        <EditText
+            android:id="@+id/etPrompt"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:hint="Musika tavsifini kiriting (misol: 'Klassik piano, tinch, 120 BPM')"
+            android:inputType="textMultiLine"
+            android:gravity="top"
+            android:padding="12dp"
+            android:background="@drawable/edit_text_bg"
+            android:textColor="@color/black"
+            android:textColorHint="@color/gray"
+            android:layout_marginBottom="16dp" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:singleSelection="false">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipGenre1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🎹 Klassik"
+                style="@style/Widget.MaterialComponents.Chip.Outlined" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipGenre2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🎧 Electronic"
+                style="@style/Widget.MaterialComponents.Chip.Outlined" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipGenre3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🌊 Ambient"
+                style="@style/Widget.MaterialComponents.Chip.Outlined" />
+
+        </com.google.android.material.chip.ChipGroup>
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnGenerate"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="🎵 Yaratish"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/button_bg"
+                android:textColor="@color/white" />
+
+            <Button
+                android:id="@+id/btnClear"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Tozalash"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/button_bg_secondary"
+                android:textColor="@color/white" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Musika yaratish uchun tavsif kiriting"
+            android:textSize="14sp"
+            android:textColor="@color/gray"
+            android:layout_marginBottom="12dp"
+            android:gravity="center" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnPlay"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="▶️ Eshitish"
+                android:layout_marginEnd="8dp"
+                android:enabled="false"
+                android:background="@drawable/button_bg"
+                android:textColor="@color/white" />
+
+            <Button
+                android:id="@+id/btnDownload"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="⬇️ Yuklab Olish"
+                android:layout_marginStart="8dp"
+                android:enabled="false"
+                android:background="@drawable/button_bg"
+                android:textColor="@color/white" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="14sp"
+            android:textColor="@color/black"
+            android:layout_marginTop="16dp" />
+
+    </LinearLayout>
+
+</ScrollView>
