@@ -1,4 +1,11 @@
-# Orifbek AI Music Generator
+# 🎵 Orifbek AI Music: AI Studio
+
+Tasavvuringizni musiqaga aylantiring.
+
+Professional AI Music Generator for Android.
+
+Version: 1.0.0
+Status: 🚧 Development# Orifbek AI Music Generator
 
 Bepul AI orqali musika yaratadigan Android ilovasi. Play Market uchun tayyor.
 
