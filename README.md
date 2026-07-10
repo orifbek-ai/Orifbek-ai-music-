@@ -210,4 +210,4 @@ Orifbek AI Team
 - Debug: `app/build/outputs/apk/debug/`
 - Release: `app/build/outputs/apk/release/`
 
-Yutuq! 🎉 Ilovangiz tayyor!
+Yutuq! 🎉 Ilovangiz tayyor
