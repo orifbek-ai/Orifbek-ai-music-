@@ -19,12 +19,17 @@ jobs:
           distribution: 'temurin'
           java-version: '11'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v2
+        with:
+          api-level: 34
+          build-tools: '34.0.0'
+
       - name: Grant execute permission for gradlew
         run: chmod +x ./gradlew
 
       - name: Build Debug and Release APKs
-        run: |
-          ./gradlew clean assembleDebug assembleRelease --no-daemon
+        run: ./gradlew clean assembleDebug assembleRelease --no-daemon
 
       - name: Upload Debug APK artifact
         if: success()
@@ -39,3 +44,30 @@ jobs:
         with:
           name: app-release-unsigned-apk
           path: app/build/outputs/apk/release/*.apk
+
+      - name: Decode keystore (if provided)
+        if: ${{ secrets.KEYSTORE_B64 != '' }}
+        run: |
+          echo "Decoding keystore..."
+          echo "${{ secrets.KEYSTORE_B64 }}" | base64 -d > release.keystore
+
+      - name: Sign release APK (if keystore provided)
+        if: ${{ secrets.KEYSTORE_B64 != '' }}
+        run: |
+          set -e
+          APK=$(ls app/build/outputs/apk/release/*release*.apk | head -n1)
+          echo "Signing $APK"
+          # Sign using apksigner from Android build-tools
+          apksigner sign \
+            --ks release.keystore \
+            --ks-pass pass:${{ secrets.KEYSTORE_PASSWORD }} \
+            --key-pass pass:${{ secrets.KEY_PASSWORD }} \
+            --out app/build/outputs/apk/release/app-release-signed.apk \
+            "$APK"
+
+      - name: Upload Release (signed) APK artifact
+        if: success() && (secrets.KEYSTORE_B64 != '')
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-signed-apk
+          path: app/build/outputs/apk/release/app-release-signed.apk
